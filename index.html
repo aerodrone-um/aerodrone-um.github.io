@@ -1,1 +1,44 @@
-Hello drone mania....
+<!DOCTYPE html>
+<!--
+  Halaman siap taruh untuk folder /jadwal di web TEI (https://tei.um.ac.id/jadwal) (SPEC 8.6).
+  Cara pasang: salin file ini menjadi index.html di folder /jadwal web TEI. Tidak perlu file lain.
+  Syarat di SIjadwal (Kelola > Semester & pengaturan > Pengaturan):
+    - "Izinkan tampil di web TEI" = Ya
+    - "Alamat web yang boleh membingkai" berisi https://tei.um.ac.id
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Kuliah &amp; Ruang · Departemen Teknik Elektro dan Informatika</title>
+<style>
+  html, body { margin: 0; background: #f4f7fb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #14233a; }
+  .kepala { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 12px 16px; background: #1d4f91; color: #fff; }
+  .kepala h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  .kepala h1 span { font-weight: 400; opacity: .85; }
+  .kepala a { color: #fff; font-size: 14px; }
+  #sijadwal-frame { display: block; width: 100%; min-height: 640px; border: 0; }
+  .kaki { padding: 8px 16px 16px; font-size: 13px; text-align: right; }
+  .kaki a { color: #1d4f91; }
+</style>
+</head>
+<body>
+<header class="kepala">
+  <h1>Jadwal Kuliah &amp; Ruang <span>· Departemen Teknik Elektro dan Informatika</span></h1>
+  <a href="https://jadwal.q4s.kr/" target="_blank" rel="noopener">Buka SIjadwal ↗</a>
+</header>
+
+<iframe id="sijadwal-frame" src="https://jadwal.q4s.kr/?tampil=tertanam" title="Jadwal Kuliah dan Ruang DTEI"></iframe>
+
+<p class="kaki">Masuk, pengajuan pinjam ruang, dan halaman admin dibuka di <a href="https://jadwal.q4s.kr/" target="_blank" rel="noopener">SIjadwal</a>.</p>
+
+<script>
+  // Tinggi otomatis: SIjadwal mengirim {type: 'sijadwal:height', height} setiap tinggi isi berubah.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://jadwal.q4s.kr' || !e.data || e.data.type !== 'sijadwal:height') return;
+    var h = Number(e.data.height);
+    if (h > 0) document.getElementById('sijadwal-frame').style.height = h + 'px';
+  });
+</script>
+</body>
+</html>
